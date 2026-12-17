@@ -2,20 +2,28 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 
-const LOGOS = [
-    { name: 'Google Cloud', src: '/logos/c_googlecloud.svg', boost: false },
-    { name: 'Meta', src: '/logos/c_meta.svg', boost: false },
-    { name: 'Vodafone Global Enterprise', src: '/logos/c_vodafone.svg', boost: false },
-    { name: 'AIB', src: '/logos/c_aib.svg', boost: true },
-];
-
 const AboutView: React.FC = () => {
     const { t } = useTranslation();
 
     const trackRecord = [
-        { role: t('about.google_role'), body: t('about.google_body') },
-        { role: t('about.meta_role'), body: t('about.meta_body') },
-        { role: t('about.vge_role'), body: t('about.vge_body') },
+        {
+            role: t('about.google_role'),
+            body: t('about.google_body'),
+            logos: [{ name: 'Google Cloud', src: '/logos/c_googlecloud.svg', boost: false }],
+        },
+        {
+            role: t('about.meta_role'),
+            body: t('about.meta_body'),
+            logos: [{ name: 'Meta', src: '/logos/c_meta.svg', boost: false }],
+        },
+        {
+            role: t('about.vge_role'),
+            body: t('about.vge_body'),
+            logos: [
+                { name: 'Vodafone Global Enterprise', src: '/logos/c_vodafone.svg', boost: false },
+                { name: 'AIB', src: '/logos/c_aib.svg', boost: true },
+            ],
+        },
     ];
 
     const capabilities = [
@@ -52,55 +60,56 @@ const AboutView: React.FC = () => {
 
             <section className="section" style={{ paddingTop: '12px' }}>
                 <div className="container" style={{ maxWidth: '820px', margin: '0 auto' }}>
-                    {/* Ex-Company Logo Strip */}
-                    <div style={{ marginBottom: '32px' }}>
-                        <p className="kicker" style={{ marginBottom: '12px' }}>{t('about.logos_label')}</p>
-                        <div style={{
-                            display: 'flex',
-                            flexWrap: 'wrap',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            gap: '20px 28px',
-                            padding: '16px 24px',
-                            background: 'var(--surface-2)',
-                            border: '1px solid var(--border, rgba(128,128,128,0.18))',
-                            borderRadius: '12px'
-                        }}>
-                            {LOGOS.map((logo) => (
-                                <div key={logo.name} style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-                                    <img
-                                        src={logo.src}
-                                        alt={logo.name}
-                                        style={{
-                                            height: '22px',
-                                            width: 'auto',
-                                            display: 'block',
-                                            filter: logo.boost ? 'brightness(1.55) saturate(1.15)' : undefined
-                                        }}
-                                    />
-                                    <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>{logo.name}</span>
+                    {/* Track Record with Inline Company Logos */}
+                    <div style={{ marginBottom: '48px' }}>
+                        <p className="kicker" style={{ marginBottom: '14px' }}>{t('about.logos_label')}</p>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                            {trackRecord.map((item) => (
+                                <div key={item.role} style={{
+                                    display: 'flex',
+                                    alignItems: 'flex-start',
+                                    gap: '16px',
+                                    padding: '18px 20px',
+                                    background: 'var(--surface-2)',
+                                    border: '1px solid var(--border, rgba(128,128,128,0.18))',
+                                    borderRadius: '12px'
+                                }}>
+                                    <div style={{
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        gap: '10px',
+                                        width: '40px',
+                                        flexShrink: 0,
+                                        paddingTop: '2px'
+                                    }}>
+                                        {item.logos.map((logo) => (
+                                            <img
+                                                key={logo.name}
+                                                src={logo.src}
+                                                alt={logo.name}
+                                                style={{
+                                                    width: '28px',
+                                                    height: '28px',
+                                                    objectFit: 'contain',
+                                                    display: 'block',
+                                                    filter: logo.boost ? 'brightness(1.55) saturate(1.15)' : undefined
+                                                }}
+                                            />
+                                        ))}
+                                    </div>
+                                    <div style={{ flex: 1, minWidth: 0 }}>
+                                        <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 6px', color: 'var(--text)', lineHeight: 1.35 }}>
+                                            {item.role}
+                                        </h3>
+                                        <p style={{ fontSize: '15px', lineHeight: 1.55, margin: 0, color: 'var(--text)', opacity: 0.88 }}>
+                                            {item.body}
+                                        </p>
+                                    </div>
                                 </div>
                             ))}
                         </div>
-                    </div>
-
-                    {/* Tight Scale Track Record */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '48px' }}>
-                        {trackRecord.map((item) => (
-                            <div key={item.role} style={{
-                                padding: '18px 20px',
-                                background: 'var(--surface-2)',
-                                border: '1px solid var(--border, rgba(128,128,128,0.18))',
-                                borderRadius: '12px'
-                            }}>
-                                <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 6px', color: 'var(--text)' }}>
-                                    {item.role}
-                                </h3>
-                                <p style={{ fontSize: '15px', lineHeight: 1.55, margin: 0, color: 'var(--text)', opacity: 0.88 }}>
-                                    {item.body}
-                                </p>
-                            </div>
-                        ))}
                     </div>
 
                     {/* Capabilities Grid (Balanced 2x2) */}
