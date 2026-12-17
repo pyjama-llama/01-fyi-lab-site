@@ -2,81 +2,189 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 
+const LOGOS = [
+    { name: 'Google Cloud', src: '/logos/c_googlecloud.svg', boost: false },
+    { name: 'Meta', src: '/logos/c_meta.svg', boost: false },
+    { name: 'Vodafone Global Enterprise', src: '/logos/c_vodafone.svg', boost: false },
+    { name: 'AIB', src: '/logos/c_aib.svg', boost: true },
+];
+
 const AboutView: React.FC = () => {
     const { t } = useTranslation();
 
+    const trackRecord = [
+        { role: t('about.google_role'), body: t('about.google_body') },
+        { role: t('about.meta_role'), body: t('about.meta_body') },
+        { role: t('about.vge_role'), body: t('about.vge_body') },
+    ];
+
+    const capabilities = [
+        { title: t('about.cap1_title'), body: t('about.cap1_body') },
+        { title: t('about.cap2_title'), body: t('about.cap2_body') },
+        { title: t('about.cap3_title'), body: t('about.cap3_body') },
+        { title: t('about.cap4_title'), body: t('about.cap4_body') },
+    ];
+
+    const labProjects = [
+        { name: t('about.lab1_name'), stage: t('about.lab1_stage'), body: t('about.lab1_body') },
+        { name: t('about.lab2_name'), stage: t('about.lab2_stage'), body: t('about.lab2_body') },
+    ];
+
     return (
         <main id="content" className="page">
-            <section style={{ padding: '80px 0 40px' }}>
-                <div className="container">
+            <section style={{ padding: '72px 0 32px' }}>
+                <div className="container" style={{ maxWidth: '820px', margin: '0 auto' }}>
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.98 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.4 }}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.35 }}
                     >
-                        <p className="kicker">{t('about.kicker') || 'The Background'}</p>
-                        <h1 style={{ fontSize: 'clamp(40px, 6vw, 64px)', letterSpacing: '-0.04em', margin: '0 0 24px', maxWidth: '800px', lineHeight: 1.1 }}>
-                            {t('about.title', 'I spent the last decade building data narratives for the world\'s largest companies.')}
+                        <p className="kicker">{t('about.kicker')}</p>
+                        <h1 style={{ fontSize: 'clamp(34px, 5vw, 54px)', letterSpacing: '-0.03em', margin: '0 0 18px', lineHeight: 1.08 }}>
+                            {t('about.title')}
                         </h1>
+                        <p style={{ fontSize: '18px', lineHeight: 1.55, color: 'var(--muted, var(--text))', maxWidth: '64ch', margin: 0 }}>
+                            {t('about.subtitle')}
+                        </p>
                     </motion.div>
                 </div>
             </section>
 
-            <section className="section" style={{ paddingTop: '20px' }}>
-                <div className="container" style={{ maxWidth: '750px', margin: '0 auto' }}>
-
-                    {/* Story Section 1: Vodafone */}
-                    <div style={{ marginBottom: '60px' }}>
-                        <h3 className="section-impact" style={{ fontSize: '24px', marginBottom: '16px' }}>
-                            {t('about.vodafone_impact', 'From anonymized pings to saving lives.')}
-                        </h3>
-                        <p style={{ fontSize: '18px', lineHeight: 1.6, color: 'var(--text)', marginBottom: '16px' }}>
-                            {t('about.vodafone_p1', 'At Vodafone Global Enterprise, I worked as a Global Proposition Development Manager. My job was to take billions of anonymized mobile location data points and turn them into solutions that people could actually understand and use.')}
-                        </p>
-                        <p style={{ fontSize: '18px', lineHeight: 1.6, color: 'var(--text)', marginBottom: '16px' }}>
-                            {t('about.vodafone_p2', 'This meant building partnerships with global giants like JCDecaux to analyze out-of-home media, and breaking down demographic movements across major transit hubs.')}
-                        </p>
+            <section className="section" style={{ paddingTop: '12px' }}>
+                <div className="container" style={{ maxWidth: '820px', margin: '0 auto' }}>
+                    {/* Ex-Company Logo Strip */}
+                    <div style={{ marginBottom: '32px' }}>
+                        <p className="kicker" style={{ marginBottom: '12px' }}>{t('about.logos_label')}</p>
                         <div style={{
-                            padding: '24px',
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: '20px 28px',
+                            padding: '16px 24px',
                             background: 'var(--surface-2)',
-                            borderRadius: '8px',
-                            borderLeft: '4px solid var(--accent)',
-                            marginTop: '24px'
+                            border: '1px solid var(--border, rgba(128,128,128,0.18))',
+                            borderRadius: '12px'
                         }}>
-                            <p style={{ fontSize: '16px', lineHeight: 1.6, color: 'var(--text)', margin: 0, fontStyle: 'italic' }}>
-                                {t('about.vodafone_highlight', '"One of my proudest moments was using location data to improve cyclist safety along London\'s Super Cycle Highway for Transport for London. Seeing data translate directly into saved lives is exactly why I dedicate a portion of my time to social good initiatives today."')}
-                            </p>
+                            {LOGOS.map((logo) => (
+                                <div key={logo.name} style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+                                    <img
+                                        src={logo.src}
+                                        alt={logo.name}
+                                        style={{
+                                            height: '22px',
+                                            width: 'auto',
+                                            display: 'block',
+                                            filter: logo.boost ? 'brightness(1.55) saturate(1.15)' : undefined
+                                        }}
+                                    />
+                                    <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text)' }}>{logo.name}</span>
+                                </div>
+                            ))}
                         </div>
                     </div>
 
-                    {/* Story Section 2: Facebook */}
-                    <div style={{ marginBottom: '60px' }}>
-                        <h3 className="section-impact" style={{ fontSize: '24px', marginBottom: '16px' }}>
-                            {t('about.fb_impact', 'Reporting at a $35 billion scale.')}
-                        </h3>
-                        <p style={{ fontSize: '18px', lineHeight: 1.6, color: 'var(--text)', marginBottom: '16px' }}>
-                            {t('about.fb_p1', 'Later, as a Global Insights, Analytics and Reporting Manager at Facebook, I had to figure out how to communicate massive, complex metrics to the C-suite and enterprise partners.')}
-                        </p>
-                        <ul style={{ fontSize: '16px', lineHeight: 1.6, color: 'var(--text)', marginBottom: '24px', paddingLeft: '24px' }}>
-                            <li style={{ marginBottom: '8px' }}>{t('about.fb_bullet1', 'Created the first new section in 6 years for the global quarterly report deck.')}</li>
-                            <li style={{ marginBottom: '8px' }}>{t('about.fb_bullet2', 'Built bespoke spending analysis workflows for enterprise customers over Cyber Weekend.')}</li>
-                            <li style={{ marginBottom: '8px' }}>{t('about.fb_bullet3', 'Analyzed credit utilization rates across a massive $35bn portfolio.')}</li>
-                        </ul>
+                    {/* Tight Scale Track Record */}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '48px' }}>
+                        {trackRecord.map((item) => (
+                            <div key={item.role} style={{
+                                padding: '18px 20px',
+                                background: 'var(--surface-2)',
+                                border: '1px solid var(--border, rgba(128,128,128,0.18))',
+                                borderRadius: '12px'
+                            }}>
+                                <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 6px', color: 'var(--text)' }}>
+                                    {item.role}
+                                </h3>
+                                <p style={{ fontSize: '15px', lineHeight: 1.55, margin: 0, color: 'var(--text)', opacity: 0.88 }}>
+                                    {item.body}
+                                </p>
+                            </div>
+                        ))}
                     </div>
 
-                    {/* Story Section 3: The Pitch */}
-                    <div style={{ padding: '40px', background: 'var(--accent)', color: 'var(--bg)', borderRadius: '16px' }}>
-                        <h3 style={{ fontSize: '28px', marginBottom: '16px', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
-                            {t('about.pitch_title', 'Now, I want to bring that enterprise-grade rigor to your project.')}
+                    {/* Capabilities Grid (Balanced 2x2) */}
+                    <div style={{ marginBottom: '48px' }}>
+                        <h2 style={{ fontSize: '22px', letterSpacing: '-0.02em', margin: '0 0 16px' }}>
+                            {t('about.cap_title')}
+                        </h2>
+                        <div style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                            gap: '14px'
+                        }}>
+                            {capabilities.map((cap) => (
+                                <div key={cap.title} style={{
+                                    padding: '18px 20px',
+                                    background: 'var(--surface-2)',
+                                    border: '1px solid var(--border, rgba(128,128,128,0.18))',
+                                    borderRadius: '12px'
+                                }}>
+                                    <h3 style={{ fontSize: '15.5px', fontWeight: 700, margin: '0 0 6px', color: 'var(--text)' }}>
+                                        {cap.title}
+                                    </h3>
+                                    <p style={{ fontSize: '14.5px', lineHeight: 1.5, margin: 0, color: 'var(--text)', opacity: 0.86 }}>
+                                        {cap.body}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* In the Lab — Pre-Seed & Stealth R&D */}
+                    <div style={{
+                        marginBottom: '48px',
+                        paddingTop: '28px',
+                        borderTop: '1px solid var(--border, rgba(128,128,128,0.22))'
+                    }}>
+                        <p className="kicker" style={{ marginBottom: '8px' }}>{t('about.lab_kicker')}</p>
+                        <h2 style={{ fontSize: '22px', letterSpacing: '-0.02em', margin: '0 0 10px' }}>
+                            {t('about.lab_title')}
+                        </h2>
+                        <p style={{ fontSize: '15px', lineHeight: 1.55, color: 'var(--text)', opacity: 0.84, maxWidth: '64ch', margin: '0 0 22px' }}>
+                            {t('about.lab_intro')}
+                        </p>
+                        <div style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                            gap: '24px'
+                        }}>
+                            {labProjects.map((proj) => (
+                                <div key={proj.name} style={{
+                                    paddingTop: '14px',
+                                    borderTop: '1px solid var(--border, rgba(128,128,128,0.22))'
+                                }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', marginBottom: '8px' }}>
+                                        <h3 style={{ fontSize: '17px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>
+                                            {proj.name}
+                                        </h3>
+                                        <span style={{ fontSize: '12px', letterSpacing: '0.03em', textTransform: 'uppercase', color: 'var(--muted, var(--text))', opacity: 0.72, whiteSpace: 'nowrap' }}>
+                                            {proj.stage}
+                                        </span>
+                                    </div>
+                                    <p style={{ fontSize: '14.5px', lineHeight: 1.55, margin: 0, color: 'var(--text)', opacity: 0.86 }}>
+                                        {proj.body}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                        <p style={{ fontSize: '13.5px', color: 'var(--muted, var(--text))', opacity: 0.75, margin: '18px 0 0' }}>
+                            {t('about.lab_note')}
+                        </p>
+                    </div>
+
+                    {/* Compact Contact CTA */}
+                    <div style={{ padding: '32px', background: 'var(--accent)', color: 'var(--bg)', borderRadius: '14px' }}>
+                        <h3 style={{ fontSize: '24px', margin: '0 0 10px', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
+                            {t('about.pitch_title')}
                         </h3>
-                        <p style={{ fontSize: '18px', lineHeight: 1.6, marginBottom: '24px', opacity: 0.9 }}>
-                            {t('about.pitch_body', 'Whether you\'re a lean startup, a growing NGO, or a researcher with a breakthrough—you deserve the same level of clarity and visual storytelling that the Fortune 500 rely on.')}
+                        <p style={{ fontSize: '16px', lineHeight: 1.55, margin: '0 0 20px', opacity: 0.92 }}>
+                            {t('about.pitch_body')}
                         </p>
                         <a className="button" style={{ background: 'var(--bg)', color: 'var(--accent-2)', border: 'none' }} href="mailto:victor.blaer@fyi-lab.is">
-                            {t('about.cta', 'Let\'s talk about your data')}
+                            {t('about.cta')}
                         </a>
                     </div>
-
                 </div>
             </section>
         </main>

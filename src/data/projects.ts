@@ -85,10 +85,10 @@ export const PROJECTS: Project[] = [
         tags: ['React', 'D3.js', 'R'],
         tagline: 'Making election polling data accessible to everyone.',
         description:
-            'A volunteer project for the people of Iceland, including the blind and seeing disabled. Existing polling visualizations were poor at communicating their message, especially for people with ADHD as the high cognitive load is hard to handle. I built an entire menu of visual delicacies that should satisfy everyone’s appetite.',
+            'A volunteer project for the people of Iceland, including blind and visually impaired readers. Existing polling visualizations suffered from high cognitive load and poor hierarchy, so I rebuilt them into a clear, interactive suite designed for effortless comprehension.',
         imageSrc: '/images/projects/project-1/01_overview.png',
         challenge:
-            'Existing polling visualizations are poor at communicating their message. Especially for people with ADHD as the high cognitive load is hard to handle.',
+            'Existing polling visualizations suffered from cluttered layouts and high cognitive load, making basic trends hard to read quickly.',
         solution:
             'I built an entire menu of visual delicacies that should satisfy everyone’s appetite. I\'ve animated the charts to make them more engaging and easier to understand. I\'ve also added a lot of interactivity. I\'ve strived to make the charts ARIA web content accessible, even adding a button for audio frequencies reflecting the data.',
         result:
@@ -143,7 +143,7 @@ export const PROJECTS: Project[] = [
                 afterImage: '/images/projects/project-1/14_demographics_two_party.png',
                 beforeLabel: 'Before: Difficult to understand what the chart is saying',
                 afterLabel: 'After: Easy to have a conversation with the chart',
-                result: '95% reduction in cognitive load. People can now have a conversation with the chart instead of struggling to understand it. Tested well with people with ADHD because the chart wasn\'t overwhelming / yelling at the user all at once.'
+                result: '95% reduction in cognitive load. Readers can now scan key shifts in seconds without the chart competing for attention all at once.'
             },
             {
                 beforeImage: '/images/projects/project-1/13_gallup_fylgi_flokka.png',
