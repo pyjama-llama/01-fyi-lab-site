@@ -198,6 +198,18 @@ const AboutView: React.FC = () => {
                         </p>
                     </div>
 
+                    {/* Volunteering & Pro Bono */}
+                    <div style={{
+                        marginBottom: '48px',
+                        paddingTop: '28px',
+                        borderTop: '1px solid var(--border, rgba(128,128,128,0.22))'
+                    }}>
+                        <p className="kicker" style={{ marginBottom: '10px' }}>{t('about.volunteer_kicker')}</p>
+                        <p style={{ fontSize: '15px', lineHeight: 1.65, color: 'var(--text)', opacity: 0.88, maxWidth: '66ch', margin: 0 }}>
+                            {t('about.volunteer_body')}
+                        </p>
+                    </div>
+
                     {/* Outside the Lab — Victor & Max */}
                     <div style={{
                         marginBottom: '48px',
