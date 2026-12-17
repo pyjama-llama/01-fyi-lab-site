@@ -12,6 +12,8 @@ const NOISE_SVG_FINE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 
 const NOISE_SVG_PAPER = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='1'/%3E%3C/svg%3E")`;
 
+const NOISE_SVG_WASHI = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035 0.055' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)' opacity='1'/%3E%3C/svg%3E")`;
+
 const CONTOUR_SVG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640' fill='none'%3E%3Cpath d='M-40 120 C120 40, 260 220, 440 140 C560 90, 620 150, 680 120' stroke='%2394a3b8' stroke-width='0.9'/%3E%3Cpath d='M-40 165 C140 85, 250 265, 450 185 C570 135, 620 195, 680 165' stroke='%2394a3b8' stroke-width='0.8'/%3E%3Cpath d='M-40 215 C150 135, 240 315, 460 235 C580 185, 620 245, 680 215' stroke='%2394a3b8' stroke-width='0.7'/%3E%3Cpath d='M-40 430 C130 370, 310 510, 490 420 C590 370, 640 410, 690 390' stroke='%2394a3b8' stroke-width='0.85'/%3E%3Cpath d='M-40 480 C140 420, 300 560, 500 470 C600 420, 640 460, 690 440' stroke='%2394a3b8' stroke-width='0.7'/%3E%3C/svg%3E")`;
 
 export const ABOUT_TEXTURES: AboutTextureOption[] = [
@@ -132,6 +134,62 @@ export const ABOUT_TEXTURES: AboutTextureOption[] = [
         pageTintStyle: {
             background:
                 'linear-gradient(180deg, rgba(110, 142, 178, 0.06) 0%, rgba(212, 168, 128, 0.05) 48%, transparent 100%)',
+        },
+    },
+    {
+        id: 11,
+        name: '11 · Warm Parchment & Signal',
+        note: 'Organic cotton paper noise + warm book wash + quiet margin guides (#9 made warm)',
+        overlayStyle: {
+            backgroundImage: `linear-gradient(90deg, transparent calc(50% - 410px), rgba(218,186,148,0.12) calc(50% - 410px), rgba(218,186,148,0.12) calc(50% - 409px), transparent calc(50% - 409px), transparent calc(50% + 409px), rgba(218,186,148,0.12) calc(50% + 409px), rgba(218,186,148,0.12) calc(50% + 410px), transparent calc(50% + 410px)), ${NOISE_SVG_PAPER}`,
+            opacity: 0.55,
+            mixBlendMode: 'soft-light',
+        },
+        pageTintStyle: {
+            background:
+                'radial-gradient(ellipse at 50% 10%, rgba(224, 186, 142, 0.09) 0%, rgba(196, 158, 118, 0.03) 55%, transparent 100%)',
+        },
+    },
+    {
+        id: 12,
+        name: '12 · Sunlit Nordic Plaster',
+        note: 'Organic soft clay/sand washes with zero grid lines — tactile wall warmth',
+        overlayStyle: {
+            backgroundImage: `${NOISE_SVG_WASHI}`,
+            opacity: 0.06,
+            mixBlendMode: 'soft-light',
+        },
+        pageTintStyle: {
+            background:
+                'radial-gradient(circle at 22% 16%, rgba(232, 186, 140, 0.11) 0%, transparent 52%), radial-gradient(circle at 82% 58%, rgba(204, 154, 122, 0.08) 0%, transparent 55%)',
+        },
+    },
+    {
+        id: 13,
+        name: '13 · Handmade Washi Paper',
+        note: 'Cloudy organic pulp fibers + soft amber studio paper warmth',
+        overlayStyle: {
+            backgroundImage: `${NOISE_SVG_WASHI}`,
+            opacity: 0.08,
+            mixBlendMode: 'overlay',
+        },
+        pageTintStyle: {
+            background:
+                'linear-gradient(155deg, rgba(226, 194, 152, 0.085) 0%, rgba(188, 156, 122, 0.03) 50%, rgba(154, 132, 114, 0.04) 100%)',
+        },
+    },
+    {
+        id: 14,
+        name: '14 · Golden Hour Window Light',
+        note: 'Warm diagonal afternoon sunlight + soft 35mm analog grain (least computer-ish)',
+        overlayStyle: {
+            backgroundImage: `${NOISE_SVG_PAPER}`,
+            opacity: 0.05,
+            mixBlendMode: 'soft-light',
+        },
+        pageTintStyle: {
+            background:
+                'linear-gradient(125deg, rgba(242, 192, 132, 0.11) 0%, rgba(226, 174, 126, 0.045) 36%, transparent 68%)',
         },
     },
 ];
