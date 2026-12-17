@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { ABOUT_TEXTURES } from '../data/aboutTextures';
 
 const AboutView: React.FC = () => {
     const { t } = useTranslation();
+    const [textureId, setTextureId] = useState<number>(1);
+    const activeTexture = ABOUT_TEXTURES.find((opt) => opt.id === textureId) ?? ABOUT_TEXTURES[0];
 
     const trackRecord = [
         {
@@ -39,7 +42,23 @@ const AboutView: React.FC = () => {
     ];
 
     return (
-        <main id="content" className="page">
+        <main
+            id="content"
+            className="page"
+            style={{ position: 'relative', overflow: 'hidden', ...activeTexture.pageTintStyle }}
+        >
+            {/* Experimental Texture Overlay */}
+            <div
+                aria-hidden="true"
+                style={{
+                    position: 'absolute',
+                    inset: 0,
+                    pointerEvents: 'none',
+                    zIndex: 0,
+                    ...activeTexture.overlayStyle,
+                }}
+            />
+            <div style={{ position: 'relative', zIndex: 1 }}>
             <section style={{ padding: '72px 0 32px' }}>
                 <div className="container" style={{ maxWidth: '820px', margin: '0 auto' }}>
                     <motion.div
@@ -196,6 +215,52 @@ const AboutView: React.FC = () => {
                     </div>
                 </div>
             </section>
+            </div>
+
+            {/* Temporary 10-Option Texture Preview Bar (exp/about-page-textures branch only) */}
+            <div
+                style={{
+                    position: 'fixed',
+                    right: '18px',
+                    bottom: '18px',
+                    zIndex: 50,
+                    maxWidth: '340px',
+                    padding: '12px 14px',
+                    borderRadius: '12px',
+                    background: 'rgba(15, 20, 30, 0.90)',
+                    backdropFilter: 'blur(12px)',
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    color: '#eef2f9',
+                    boxShadow: '0 10px 30px rgba(0, 0, 0, 0.35)',
+                }}
+            >
+                <div style={{ fontSize: '11px', letterSpacing: '0.06em', textTransform: 'uppercase', opacity: 0.7, marginBottom: '4px' }}>
+                    Texture Explorer (Branch: exp/about-page-textures)
+                </div>
+                <div style={{ fontSize: '13px', fontWeight: 700, marginBottom: '2px' }}>{activeTexture.name}</div>
+                <div style={{ fontSize: '11.5px', opacity: 0.78, marginBottom: '10px', lineHeight: 1.35 }}>{activeTexture.note}</div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                    {ABOUT_TEXTURES.map((opt) => (
+                        <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setTextureId(opt.id)}
+                            style={{
+                                padding: '4px 9px',
+                                fontSize: '12px',
+                                fontWeight: opt.id === textureId ? 700 : 500,
+                                borderRadius: '6px',
+                                border: opt.id === textureId ? '1px solid #93c5fd' : '1px solid rgba(255,255,255,0.16)',
+                                background: opt.id === textureId ? 'rgba(147, 197, 253, 0.2)' : 'rgba(255,255,255,0.05)',
+                                color: '#eef2f9',
+                                cursor: 'pointer',
+                            }}
+                        >
+                            {opt.id}
+                        </button>
+                    ))}
+                </div>
+            </div>
         </main>
     );
 };
