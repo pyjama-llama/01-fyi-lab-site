@@ -19,10 +19,12 @@ const AboutView: React.FC = () => {
         {
             role: t('about.vge_role'),
             body: t('about.vge_body'),
-            logos: [
-                { name: 'Vodafone Global Enterprise', src: '/logos/c_vodafone.svg', boost: false },
-                { name: 'AIB', src: '/logos/c_aib.svg', boost: true },
-            ],
+            logos: [{ name: 'Vodafone Global Enterprise', src: '/logos/c_vodafone.svg', boost: false }],
+        },
+        {
+            role: t('about.aib_role'),
+            body: t('about.aib_body'),
+            logos: [{ name: 'AIB', src: '/logos/c_aib.svg', boost: true }],
         },
     ];
 
@@ -39,7 +41,21 @@ const AboutView: React.FC = () => {
     ];
 
     return (
-        <main id="content" className="page">
+        <main id="content" className="page" style={{ position: 'relative', overflow: 'hidden' }}>
+            {/* Subtle Tufte Micro-Dot Grid texture */}
+            <div
+                aria-hidden="true"
+                style={{
+                    position: 'absolute',
+                    inset: 0,
+                    pointerEvents: 'none',
+                    zIndex: 0,
+                    backgroundImage: 'radial-gradient(rgba(180, 194, 214, 0.22) 1px, transparent 1px)',
+                    backgroundSize: '24px 24px',
+                    opacity: 0.55,
+                }}
+            />
+            <div style={{ position: 'relative', zIndex: 1 }}>
             <section style={{ padding: '72px 0 32px' }}>
                 <div className="container" style={{ maxWidth: '820px', margin: '0 auto' }}>
                     <motion.div
@@ -196,6 +212,7 @@ const AboutView: React.FC = () => {
                     </div>
                 </div>
             </section>
+            </div>
         </main>
     );
 };
