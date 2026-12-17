@@ -64,10 +64,10 @@ const AboutView: React.FC = () => {
                         transition={{ duration: 0.35 }}
                     >
                         <p className="kicker">{t('about.kicker')}</p>
-                        <h1 style={{ fontSize: 'clamp(34px, 5vw, 54px)', letterSpacing: '-0.03em', margin: '0 0 18px', lineHeight: 1.08 }}>
+                        <h1 style={{ fontSize: 'clamp(34px, 5vw, 52px)', letterSpacing: '-0.03em', margin: '0 0 18px', lineHeight: 1.08 }}>
                             {t('about.title')}
                         </h1>
-                        <p style={{ fontSize: '18px', lineHeight: 1.55, color: 'var(--muted, var(--text))', maxWidth: '64ch', margin: 0 }}>
+                        <p style={{ fontSize: '18px', lineHeight: 1.6, color: 'var(--muted, var(--text))', maxWidth: '64ch', margin: 0 }}>
                             {t('about.subtitle')}
                         </p>
                     </motion.div>
@@ -116,10 +116,10 @@ const AboutView: React.FC = () => {
                                         ))}
                                     </div>
                                     <div style={{ flex: 1, minWidth: 0 }}>
-                                        <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 6px', color: 'var(--text)', lineHeight: 1.35 }}>
+                                        <h3 style={{ fontSize: '18px', fontWeight: 700, margin: '0 0 6px', color: 'var(--text)', lineHeight: 1.35 }}>
                                             {item.role}
                                         </h3>
-                                        <p style={{ fontSize: '15px', lineHeight: 1.55, margin: 0, color: 'var(--text)', opacity: 0.88 }}>
+                                        <p style={{ fontSize: '16px', lineHeight: 1.6, margin: 0, color: 'var(--text)', opacity: 0.88 }}>
                                             {item.body}
                                         </p>
                                     </div>
@@ -130,7 +130,7 @@ const AboutView: React.FC = () => {
 
                     {/* Capabilities Grid (Balanced 2x2) */}
                     <div style={{ marginBottom: '48px' }}>
-                        <h2 style={{ fontSize: '22px', letterSpacing: '-0.02em', margin: '0 0 16px' }}>
+                        <h2 style={{ fontSize: '24px', letterSpacing: '-0.02em', margin: '0 0 16px' }}>
                             {t('about.cap_title')}
                         </h2>
                         <div style={{
@@ -145,10 +145,10 @@ const AboutView: React.FC = () => {
                                     border: '1px solid var(--border, rgba(128,128,128,0.18))',
                                     borderRadius: '12px'
                                 }}>
-                                    <h3 style={{ fontSize: '15.5px', fontWeight: 700, margin: '0 0 6px', color: 'var(--text)' }}>
+                                    <h3 style={{ fontSize: '18px', fontWeight: 700, margin: '0 0 6px', color: 'var(--text)' }}>
                                         {cap.title}
                                     </h3>
-                                    <p style={{ fontSize: '14.5px', lineHeight: 1.5, margin: 0, color: 'var(--text)', opacity: 0.86 }}>
+                                    <p style={{ fontSize: '16px', lineHeight: 1.6, margin: 0, color: 'var(--text)', opacity: 0.86 }}>
                                         {cap.body}
                                     </p>
                                 </div>
@@ -163,12 +163,9 @@ const AboutView: React.FC = () => {
                         borderTop: '1px solid var(--border, rgba(128,128,128,0.22))'
                     }}>
                         <p className="kicker" style={{ marginBottom: '8px' }}>{t('about.lab_kicker')}</p>
-                        <h2 style={{ fontSize: '22px', letterSpacing: '-0.02em', margin: '0 0 10px' }}>
+                        <h2 style={{ fontSize: '24px', letterSpacing: '-0.02em', margin: '0 0 20px' }}>
                             {t('about.lab_title')}
                         </h2>
-                        <p style={{ fontSize: '15px', lineHeight: 1.55, color: 'var(--text)', opacity: 0.84, maxWidth: '64ch', margin: '0 0 22px' }}>
-                            {t('about.lab_intro')}
-                        </p>
                         <div style={{
                             display: 'grid',
                             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
@@ -180,20 +177,20 @@ const AboutView: React.FC = () => {
                                     borderTop: '1px solid var(--border, rgba(128,128,128,0.22))'
                                 }}>
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', marginBottom: '8px' }}>
-                                        <h3 style={{ fontSize: '17px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>
+                                        <h3 style={{ fontSize: '18px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>
                                             {proj.name}
                                         </h3>
-                                        <span style={{ fontSize: '12.5px', fontWeight: 500, letterSpacing: '0.01em', color: 'var(--muted, var(--text))', opacity: 0.78, whiteSpace: 'nowrap' }}>
+                                        <span style={{ fontSize: '13px', fontWeight: 500, letterSpacing: '0.01em', color: 'var(--muted, var(--text))', opacity: 0.78, whiteSpace: 'nowrap' }}>
                                             {proj.stage}
                                         </span>
                                     </div>
-                                    <p style={{ fontSize: '14.5px', lineHeight: 1.55, margin: 0, color: 'var(--text)', opacity: 0.86 }}>
+                                    <p style={{ fontSize: '16px', lineHeight: 1.6, margin: 0, color: 'var(--text)', opacity: 0.86 }}>
                                         {proj.body}
                                     </p>
                                 </div>
                             ))}
                         </div>
-                        <p style={{ fontSize: '13.5px', color: 'var(--muted, var(--text))', opacity: 0.75, margin: '18px 0 0' }}>
+                        <p style={{ fontSize: '16px', color: 'var(--muted, var(--text))', opacity: 0.82, margin: '18px 0 0' }}>
                             {t('about.lab_note')}
                         </p>
                     </div>
@@ -204,8 +201,10 @@ const AboutView: React.FC = () => {
                         paddingTop: '28px',
                         borderTop: '1px solid var(--border, rgba(128,128,128,0.22))'
                     }}>
-                        <p className="kicker" style={{ marginBottom: '10px' }}>{t('about.volunteer_kicker')}</p>
-                        <p style={{ fontSize: '15px', lineHeight: 1.65, color: 'var(--text)', opacity: 0.88, maxWidth: '66ch', margin: 0 }}>
+                        <h2 style={{ fontSize: '24px', letterSpacing: '-0.02em', margin: '0 0 12px' }}>
+                            {t('about.volunteer_title')}
+                        </h2>
+                        <p style={{ fontSize: '16px', lineHeight: 1.65, color: 'var(--text)', opacity: 0.88, maxWidth: '66ch', margin: 0 }}>
                             {t('about.volunteer_body')}
                         </p>
                     </div>
@@ -216,7 +215,9 @@ const AboutView: React.FC = () => {
                         paddingTop: '28px',
                         borderTop: '1px solid var(--border, rgba(128,128,128,0.22))'
                     }}>
-                        <p className="kicker" style={{ marginBottom: '14px' }}>{t('about.life_kicker')}</p>
+                        <h2 style={{ fontSize: '24px', letterSpacing: '-0.02em', margin: '0 0 16px' }}>
+                            {t('about.life_title')}
+                        </h2>
                         <div style={{
                             display: 'grid',
                             gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
@@ -262,7 +263,7 @@ const AboutView: React.FC = () => {
                                 />
                             </div>
                         </div>
-                        <p style={{ fontSize: '14.5px', lineHeight: 1.6, color: 'var(--muted, var(--text))', maxWidth: '64ch', margin: 0 }}>
+                        <p style={{ fontSize: '16px', lineHeight: 1.6, color: 'var(--muted, var(--text))', maxWidth: '64ch', margin: 0 }}>
                             {t('about.life_caption')}
                         </p>
                     </div>
