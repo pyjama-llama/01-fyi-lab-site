@@ -183,7 +183,7 @@ const AboutView: React.FC = () => {
                                         <h3 style={{ fontSize: '17px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>
                                             {proj.name}
                                         </h3>
-                                        <span style={{ fontSize: '12px', letterSpacing: '0.03em', textTransform: 'uppercase', color: 'var(--muted, var(--text))', opacity: 0.72, whiteSpace: 'nowrap' }}>
+                                        <span style={{ fontSize: '12.5px', fontWeight: 500, letterSpacing: '0.01em', color: 'var(--muted, var(--text))', opacity: 0.78, whiteSpace: 'nowrap' }}>
                                             {proj.stage}
                                         </span>
                                     </div>

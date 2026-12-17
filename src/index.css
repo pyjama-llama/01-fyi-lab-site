@@ -225,12 +225,13 @@ a:hover {
 }
 
 .kicker {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: "Bricolage Grotesque", var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  text-transform: none;
   color: var(--muted);
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
 
 .hero-title {
