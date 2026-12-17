@@ -198,6 +198,63 @@ const AboutView: React.FC = () => {
                         </p>
                     </div>
 
+                    {/* Outside the Lab — Victor & Max */}
+                    <div style={{
+                        marginBottom: '48px',
+                        paddingTop: '28px',
+                        borderTop: '1px solid var(--border, rgba(128,128,128,0.22))'
+                    }}>
+                        <p className="kicker" style={{ marginBottom: '14px' }}>{t('about.life_kicker')}</p>
+                        <div style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                            gap: '16px',
+                            marginBottom: '14px'
+                        }}>
+                            <div style={{
+                                overflow: 'hidden',
+                                borderRadius: '12px',
+                                border: '1px solid var(--border, rgba(128,128,128,0.18))',
+                                aspectRatio: '4 / 5',
+                                background: 'var(--surface-2)'
+                            }}>
+                                <img
+                                    src="/images/about/victor-and-max-snow.jpg"
+                                    alt="Victor and Max walking in the Icelandic snow"
+                                    style={{
+                                        width: '100%',
+                                        height: '100%',
+                                        objectFit: 'cover',
+                                        objectPosition: 'center 22%',
+                                        display: 'block'
+                                    }}
+                                />
+                            </div>
+                            <div style={{
+                                overflow: 'hidden',
+                                borderRadius: '12px',
+                                border: '1px solid var(--border, rgba(128,128,128,0.18))',
+                                aspectRatio: '4 / 5',
+                                background: 'var(--surface-2)'
+                            }}>
+                                <img
+                                    src="/images/about/max-regal-snow.jpg"
+                                    alt="Max resting in the snow with his yellow frisbee"
+                                    style={{
+                                        width: '100%',
+                                        height: '100%',
+                                        objectFit: 'cover',
+                                        objectPosition: 'center 42%',
+                                        display: 'block'
+                                    }}
+                                />
+                            </div>
+                        </div>
+                        <p style={{ fontSize: '14.5px', lineHeight: 1.6, color: 'var(--muted, var(--text))', maxWidth: '64ch', margin: 0 }}>
+                            {t('about.life_caption')}
+                        </p>
+                    </div>
+
                     {/* Compact Contact CTA */}
                     <div style={{ padding: '32px', background: 'var(--accent)', color: 'var(--bg)', borderRadius: '14px' }}>
                         <h3 style={{ fontSize: '24px', margin: '0 0 10px', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
