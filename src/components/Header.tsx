@@ -43,10 +43,12 @@ const Header: React.FC = () => {
                     <NavLink to="/gallery" className={({ isActive }) => clsx("nav-link", isActive && "is-active")}>
                         {t('nav.gallery')}
                     </NavLink>
+                    <NavLink to="/stories" className={({ isActive }) => clsx("nav-link", isActive && "is-active")}>
+                        {t('nav.stories')}
+                    </NavLink>
                     <NavLink to="/about" className={({ isActive }) => clsx("nav-link", isActive && "is-active")}>
                         {t('nav.about')}
                     </NavLink>
-                    {/* Writing view is hidden from the main nav for now as requested */}
                 </nav>
 
                 <div className="header-actions">

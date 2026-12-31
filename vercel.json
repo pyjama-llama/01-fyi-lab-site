@@ -6,6 +6,14 @@
   ],
   "rewrites": [
     {
+      "source": "/stories/the-second-way-home",
+      "destination": "/stories/the-second-way-home/index.html"
+    },
+    {
+      "source": "/stories/the-second-way-home/",
+      "destination": "/stories/the-second-way-home/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

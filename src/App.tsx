@@ -10,6 +10,8 @@ import AboutView from './views/AboutView';
 import NotFoundView from './views/NotFoundView';
 import GalleryView from './views/GalleryView';
 import ZenView from './views/ZenView';
+import StoriesView from './views/StoriesView';
+import StoryNoteView from './views/StoryNoteView';
 import './i18n';
 
 function App() {
@@ -22,9 +24,10 @@ function App() {
           <Route path="projects" element={<ProjectsView />} />
           <Route path="projects/:id" element={<ProjectDetailView />} />
           <Route path="gallery" element={<GalleryView />} />
+          <Route path="stories" element={<StoriesView />} />
+          <Route path="stories/:slug" element={<StoryNoteView />} />
           <Route path="about" element={<AboutView />} />
           <Route path="zen" element={<ZenView />} />
-          {/* /writing (WritingView.tsx) is parked until the blog launches */}
           <Route path="*" element={<NotFoundView />} />
         </Route>
       </Routes>

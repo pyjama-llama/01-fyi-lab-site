@@ -4,6 +4,7 @@
         "projects": "Projects",
         "gallery": "Gallery",
         "about": "About",
+        "stories": "Stories",
         "writing": "Writing",
         "contact": "Contact"
     },
@@ -63,7 +64,7 @@
         "meta_body": "Created advanced reporting prototypes, tools, and presentations for the CFO and CEO used during quarterly earnings calls, while directing global credit risk dashboards across a $40bn portfolio (comparable to Iceland's entire GDP).",
         "vge_role": "Vodafone Global Enterprise UK (~10,000 employees) // Global Proposition Development Manager",
         "vge_body": "Led analysts and data scientists building location-based data products for major enterprises and UK public-sector clients, including Transport for London cyclist safety initiatives. Every product developed passed security audits by UK BAE Systems Intelligence.",
-        "aib_role": "Allied Irish Banks (AIB) // Analytics Commercialisation Manager",
+        "aib_role": "Allied Irish Bank (AIB) // Analytics Commercialisation Manager",
         "aib_body": "Ireland's largest bank (~10x Iceland's largest bank and ~4x all Icelandic banks combined). Co-first hire who helped create the Analytics Commercialisation department from scratch: designed the data visualization delivery strategy, led the design process, built geospatial spending products hands-on from anonymized customer spend data, met directly with enterprise clients, and created all major presentations for senior leadership.",
         "cap_title": "What I Build",
         "cap1_title": "Workflows & Financial Reporting",
