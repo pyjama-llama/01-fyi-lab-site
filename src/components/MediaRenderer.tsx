@@ -6,10 +6,11 @@ interface MediaRendererProps {
     className?: string;
     style?: React.CSSProperties;
     poster?: string;
+    darkSrc?: string; // Optional dark-mode version of an image
     onError?: (e: React.SyntheticEvent<HTMLImageElement | HTMLVideoElement, Event>) => void;
 }
 
-const MediaRenderer: React.FC<MediaRendererProps> = ({ src, alt, className, style, poster, onError }) => {
+const MediaRenderer: React.FC<MediaRendererProps> = ({ src, alt, className, style, poster, darkSrc, onError }) => {
     const isVideo = src.match(/\.(mp4|webm)$/i);
 
     if (isVideo) {
@@ -25,6 +26,15 @@ const MediaRenderer: React.FC<MediaRendererProps> = ({ src, alt, className, styl
                 playsInline
                 onError={onError}
             />
+        );
+    }
+
+    if (darkSrc) {
+        return (
+            <>
+                <img src={src} alt={alt} className={`${className ?? ''} theme-img-light`} style={style} />
+                <img src={darkSrc} alt={alt} className={`${className ?? ''} theme-img-dark`} style={style} />
+            </>
         );
     }
 

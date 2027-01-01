@@ -38,7 +38,7 @@ export const stories: StoryItem[] = [
     slug: 'the-second-way-home',
     title: 'The second way home',
     subtitle:
-      'How topological data analysis finds backup routes in a changing railway timetable, and three ways to redraw an unreadable research chart so anyone can read it.',
+      'How topological data analysis finds backup routes in a changing railway timetable, and three ways to open up a dense research chart for a wider audience.',
     format: 'deep-dive',
     formatLabel: 'Deep Dive',
     date: 'December 2026',

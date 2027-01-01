@@ -475,6 +475,11 @@ h1, h2, h3 {
   background: var(--surface-2);
 }
 
+.card-image-contain {
+  object-fit: contain;
+  padding: 12px;
+}
+
 .card-wide .card-image {
   height: 300px;
 }
@@ -1443,7 +1448,6 @@ h1, h2, h3 {
     align-items: start;
   }
 }
-
 /* ==========================================================================
    Stories index & Tufte-margin Notes (fyi-lab.is/stories)
    ========================================================================== */
@@ -1628,3 +1632,8 @@ h1, h2, h3 {
     padding-top: 10px;
   }
 }
+
+/* Theme-switched images: light version by default, dark version in dark mode */
+.theme-img-dark { display: none !important; }
+:root[data-theme="dark"] .theme-img-light { display: none !important; }
+:root[data-theme="dark"] .theme-img-dark { display: block !important; }

@@ -7,6 +7,8 @@ interface ProjectCardProps {
     description: string;
     imageSrc: string;
     fallbackImageSrc?: string;
+    darkImageSrc?: string;
+    imageFit?: 'cover' | 'contain';
     link: string;
     tags: string[];
     type?: string;
@@ -18,6 +20,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     description,
     imageSrc,
     fallbackImageSrc,
+    darkImageSrc,
+    imageFit = 'cover',
     link,
     tags,
     type = "Interactive",
@@ -27,7 +31,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 
     const cardContent = (
         <>
-            <MediaRenderer src={imageSrc} poster={fallbackImageSrc} alt={`${title} preview`} className="card-image" />
+            <MediaRenderer
+                src={imageSrc}
+                poster={fallbackImageSrc}
+                darkSrc={darkImageSrc}
+                alt={`${title} preview`}
+                className={imageFit === 'contain' ? 'card-image card-image-contain' : 'card-image'}
+            />
             <div className="card-top">
                 <span className="mono">{type}</span>
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>

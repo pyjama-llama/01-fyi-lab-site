@@ -3,11 +3,13 @@ import { PROJECTS } from '../data/projects';
 import { useState } from 'react';
 import BeforeAfterSlider from '../components/BeforeAfterSlider';
 import MediaRenderer from '../components/MediaRenderer';
+import { useTranslation } from 'react-i18next';
 
 const ProjectDetailView: React.FC = () => {
     const { id } = useParams<{ id: string }>();
     const project = PROJECTS.find(p => p.id === id);
     const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+    const { t } = useTranslation();
 
     if (!project) {
         return <Navigate to="/projects" replace />;
@@ -15,6 +17,12 @@ const ProjectDetailView: React.FC = () => {
 
     const heroSrc = project.heroSrc ?? project.imageSrc;
     const heroFallback = project.fallbackImageSrc;
+    const heroDark = project.darkHeroSrc ?? (project.heroSrc ? undefined : project.darkImageSrc);
+
+    // Teaser (unreleased lab product): copy comes from locales, no Challenge / Approach / Result
+    const teaserKey = `lab_teasers.${project.id.replace(/-/g, '_')}`;
+    const description = project.teaser ? t(`${teaserKey}.teaser_body`) : project.description;
+    const demoHref = `mailto:victor.blaer@fyi-lab.is?subject=${encodeURIComponent(t(`${teaserKey}.email_subject`))}`;
 
     return (
         <main id="content" className="page">
@@ -53,6 +61,7 @@ const ProjectDetailView: React.FC = () => {
                     <MediaRenderer
                         src={heroSrc}
                         poster={heroFallback}
+                        darkSrc={heroDark}
                         alt={project.title}
                         style={{
                             width: '100%',
@@ -94,7 +103,7 @@ const ProjectDetailView: React.FC = () => {
 
                 {/* Meta row */}
                 <div style={{ display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap' }}>
-                    <span className="mono">{project.type}</span>
+                    <span className="mono">{project.teaser ? t('about.lab_kicker') : project.type}</span>
                     {project.tools.map(t => (
                         <span key={t} className="pill">{t}</span>
                     ))}
@@ -112,14 +121,28 @@ const ProjectDetailView: React.FC = () => {
 
                 {/* Tagline and Live Link */}
                 <div style={{ marginBottom: '48px', borderLeft: '3px solid var(--border)', paddingLeft: '20px' }}>
-                    <p style={{
-                        fontSize: '20px',
-                        color: 'var(--muted)',
-                        lineHeight: 1.6,
-                        margin: project.externalUrl ? '0 0 24px' : '0'
-                    }}>
-                        {project.description}
-                    </p>
+                    {description.split('\n\n').map((para, idx, arr) => (
+                        <p
+                            key={idx}
+                            style={{
+                                fontSize: idx === 0 ? '19px' : '17px',
+                                color: idx === 0 ? 'var(--text)' : 'var(--muted)',
+                                lineHeight: 1.65,
+                                margin:
+                                    idx === arr.length - 1
+                                        ? (project.externalUrl || project.teaser ? '0 0 24px' : '0')
+                                        : '0 0 16px'
+                            }}
+                        >
+                            {para}
+                        </p>
+                    ))}
+
+                    {project.teaser && (
+                        <a href={demoHref} className="button button-primary" style={{ display: 'inline-flex', marginBottom: '12px' }}>
+                            {t(`${teaserKey}.button`)}
+                        </a>
+                    )}
 
                     {project.externalUrl && (
                         <a
@@ -156,6 +179,7 @@ const ProjectDetailView: React.FC = () => {
                     ))}
                 </div>
 
+                {!project.teaser && (<>
                 {/* Divider */}
                 <hr style={{ border: 'none', borderTop: '1px solid var(--border)', margin: '0 0 48px' }} />
 
@@ -225,6 +249,7 @@ const ProjectDetailView: React.FC = () => {
                         {project.result}
                     </p>
                 </div>
+                </>)}
 
                 {/* Custom Project Charts */}
                 {project.charts && project.charts.length > 0 && (
@@ -320,9 +345,11 @@ const ProjectDetailView: React.FC = () => {
                             {download.label}
                         </a>
                     ))}
-                    <a className="button" href="mailto:victor.blaer@fyi-lab.is?subject=Project%20Inquiry">
-                        Start a similar project
-                    </a>
+                    {!project.teaser && (
+                        <a className="button" href="mailto:victor.blaer@fyi-lab.is?subject=Project%20Inquiry">
+                            Start a similar project
+                        </a>
+                    )}
                     <Link className="button" to="/projects">
                         ← Back to projects
                     </Link>

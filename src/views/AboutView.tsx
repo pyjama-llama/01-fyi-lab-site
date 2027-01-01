@@ -1,6 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import MediaRenderer from '../components/MediaRenderer';
 
 const AboutView: React.FC = () => {
     const { t } = useTranslation();
@@ -36,8 +38,8 @@ const AboutView: React.FC = () => {
     ];
 
     const labProjects = [
-        { name: t('about.lab1_name'), stage: t('about.lab1_stage'), body: t('about.lab1_body') },
-        { name: t('about.lab2_name'), stage: t('about.lab2_stage'), body: t('about.lab2_body') },
+        { name: t('about.lab1_name'), stage: t('about.lab1_stage'), body: t('about.lab1_body'), link: '/projects/alsja-4d', img: '/images/projects/alsja-4d/card_light.jpg', imgDark: '/images/projects/alsja-4d/card_dark.jpg' },
+        { name: t('about.lab2_name'), stage: t('about.lab2_stage'), body: t('about.lab2_body'), link: '/projects/manifold-one', img: '/images/projects/manifold-one/disk_light.jpg', imgDark: '/images/projects/manifold-one/disk_dark.jpg' },
     ];
 
     return (
@@ -172,10 +174,18 @@ const AboutView: React.FC = () => {
                             gap: '24px'
                         }}>
                             {labProjects.map((proj) => (
-                                <div key={proj.name} style={{
+                                <Link key={proj.name} to={proj.link} style={{
+                                    display: 'block',
+                                    textDecoration: 'none',
                                     paddingTop: '14px',
                                     borderTop: '1px solid var(--border, rgba(128,128,128,0.22))'
                                 }}>
+                                    <MediaRenderer
+                                        src={proj.img}
+                                        darkSrc={proj.imgDark}
+                                        alt={proj.name}
+                                        style={{ width: '100%', height: '200px', objectFit: 'cover', borderRadius: 'var(--radius-sm)', marginBottom: '14px' }}
+                                    />
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', marginBottom: '8px' }}>
                                         <h3 style={{ fontSize: '18px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>
                                             {proj.name}
@@ -187,7 +197,7 @@ const AboutView: React.FC = () => {
                                     <p style={{ fontSize: '16px', lineHeight: 1.6, margin: 0, color: 'var(--text)', opacity: 0.86 }}>
                                         {proj.body}
                                     </p>
-                                </div>
+                                </Link>
                             ))}
                         </div>
                         <p style={{ fontSize: '16px', color: 'var(--muted, var(--text))', opacity: 0.82, margin: '18px 0 0' }}>

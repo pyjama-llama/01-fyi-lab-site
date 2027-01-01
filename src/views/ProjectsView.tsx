@@ -39,11 +39,13 @@ const ProjectsView: React.FC = () => {
                             >
                                 <ProjectCard
                                     title={project.title}
-                                    description={project.tagline}
-                                    type={project.type}
+                                    description={project.teaser ? t(`lab_teasers.${project.id.replace(/-/g, '_')}.card_tagline`) : project.tagline}
+                                    type={project.teaser ? t('about.lab_kicker') : project.type}
                                     tags={project.tags}
                                     imageSrc={project.imageSrc}
                                     fallbackImageSrc={project.fallbackImageSrc}
+                                    darkImageSrc={project.darkImageSrc}
+                                    imageFit={project.imageFit}
                                     link={`/projects/${project.id}`}
                                 />
                             </motion.div>

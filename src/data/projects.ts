@@ -11,6 +11,10 @@ export interface Project {
     imageSrc: string;          // Card thumbnail
     fallbackImageSrc?: string; // Fallback image for video thumbnails (.mp4/.webm)
     heroSrc?: string;          // Full-width hero (falls back to imageSrc)
+    darkImageSrc?: string;     // Dark-mode card thumbnail
+    darkHeroSrc?: string;      // Dark-mode hero
+    imageFit?: 'cover' | 'contain'; // 'contain' for logos/wordmarks so edges are never cropped
+    teaser?: boolean;          // Unreleased lab product: short page, copy from locales `lab_teasers.<id_with_underscores>`
     challenge: string;
     solution: string;
     result: string;
@@ -223,5 +227,89 @@ export const PROJECTS: Project[] = [
                 solution: 'Dumbbell / Dot plot style to focus on the precision of the gap.'
             }
         ]
+    },
+    {
+        // Teaser only: card text, page text and button come from locales `lab_teasers.alsja_4d`
+        id: 'alsja-4d',
+        title: 'Alsjá 4D',
+        type: 'In the Lab',
+        tags: [],
+        tagline: '',
+        description: '',
+        imageSrc: '/images/projects/alsja-4d/card_light.jpg',
+        darkImageSrc: '/images/projects/alsja-4d/card_dark.jpg',
+        heroSrc: '/images/projects/alsja-4d/hero_eruption.jpg',
+        teaser: true,
+        challenge: '',
+        solution: '',
+        result: '',
+        tools: []
+    },
+    {
+        // Lab product: overview copy and CTA come from locales `lab_teasers.manifold_one`, plus live screenshots below
+        id: 'manifold-one',
+        title: 'Manifold One',
+        type: 'In the Lab',
+        tags: ['Hyperbolic Geometry', 'Machine Learning', 'TDA'],
+        tagline: '',
+        description: '',
+        imageSrc: '/images/projects/manifold-one/logo_light.svg',
+        darkImageSrc: '/images/projects/manifold-one/logo_dark.svg',
+        imageFit: 'contain',
+        teaser: true,
+        challenge: '',
+        solution: '',
+        result: '',
+        tools: [
+            'Hyperbolic Geometry (Poincaré, Klein, Upper Half-Plane)',
+            'Möbius Transformations',
+            'Probability-Weighted Attack Paths',
+            'Isolation Forest (IsoForest)',
+            'PaCMAP',
+            'HDBSCAN',
+            'Topological Data Analysis (TDA)',
+        ],
+        charts: [
+            {
+                title: 'Game of Active Directory (GOAD v2): Probability-Weighted Attack Paths',
+                caption: 'Real BloodHound data from the public GOAD v2 lab (3 domains, 317 nodes, 565 attack-relevant edges). Manifold One maps Tier 0 domain control at the center and computes compromise probability and exact choke points: here Stannis.Baratheon carries a 41.8% chance of reaching Tier 0 and acts as a choke point for 7 accounts.',
+                imageSrc: '/images/projects/manifold-one/05_goad_v21.png',
+            },
+            {
+                title: 'GOAD v2: Identity Blast Radius ("If This Sign-In Is Stolen, How Far Can It Go?")',
+                caption: 'Scoping the blast radius of a single compromised sign-in across users, service accounts, and admin-flagged accounts in GOAD v2, showing which single access change cuts off the largest branch of exposure.',
+                imageSrc: '/images/projects/manifold-one/06_goad_identity_blast_radius.png',
+            },
+            {
+                title: 'Hyperbolic Poincaré Disk: 4,800 Agents Without Hairball Overlap',
+                caption: 'Flat network graphs tangle past a few hundred nodes. Curved hyperbolic geometry with Möbius transformations gives exponential room near the boundary so 4,800 agents across 6 departments stay legible, showing an 80-agent cross-department swarm touching one shared resource.',
+                imageSrc: '/images/projects/manifold-one/03_poincare_disk_swarm.png',
+            },
+            {
+                title: 'Real-World Benchmark: Los Alamos 30-Day Login Telemetry',
+                caption: 'On 30 days of published Los Alamos National Laboratory authentication logs, hired attackers with working passwords ranked 72nd of 3,744 computers by failed logins, but 1st by new computers reached (207).',
+                imageSrc: '/images/projects/manifold-one/01_los_alamos_spiral.png',
+            },
+            {
+                title: 'Multi-View Intrusion Replay & Geometric Distance Scoring',
+                caption: 'Step-by-step replay of a multi-hop cloud and cluster intrusion across Tree, Radial, Network, and Poincaré disk views. Cross-branch lateral movement triggers a geometric distance anomaly (7.6 against a normal baseline of 4.4).',
+                imageSrc: '/images/projects/manifold-one/02_intrusion_replay.png',
+            },
+            {
+                title: 'Topological Data Analysis (TDA): 7,046-Loop Persistence Contour Remake',
+                caption: 'From our TDA research story: redrawing a dense 7,046-dot persistence diagram as layered density contours that separate short-lived loops from all-day backbone routes. <a href="/stories/the-second-way-home/">Read the full interactive story -></a>',
+                imageSrc: '/images/projects/manifold-one/04_tda_persistence_remake.png',
+            },
+            {
+                title: 'Topological Data Analysis (TDA): Overnight Structural Gaps (7 Upright Towers)',
+                caption: 'Re-expressing each persistent loop from (birth, death) to (birth, duration) stands the week up as seven vertical towers, showing the 211 overnight loops (3%) against 6,835 daytime loops.',
+                imageSrc: '/images/projects/manifold-one/07_tda_night_towers.png',
+            },
+            {
+                title: 'Topological Data Analysis (TDA): Hourly Betti Curves',
+                caption: 'Counting active loops hour by hour across all seven days against the weekday median silhouette, so weekend and overnight gaps stand out cleanly.',
+                imageSrc: '/images/projects/manifold-one/08_tda_betti_curves.png',
+            },
+        ],
     }
 ];

@@ -93,10 +93,10 @@
         "lab_title": "Virkar frumgerðir & þróun",
         "lab1_name": "Alsjá 4D",
         "lab1_stage": "Virk frumgerð // Tilbúið í samstarfsþróun",
-        "lab1_body": "Fjórvíð stjórnstöð og stöðuvitundarkerfi fyrir íslenska lykilinnviði, hafnir, siglingar og almannavarnir.",
+        "lab1_body": "Sjáðu landslag, innviði og atburði á Íslandi í einni heildstæðri mynd sem tekur breytingum.",
         "lab2_name": "Manifold One",
         "lab2_stage": "Virkar frumgerðir // Tilbúið í samstarfsþróun",
-        "lab2_body": "Rúmfræðileg kortlagning árásarleiða og næstu kynslóðar áhættugreining fyrir flókin tölvunet.",
+        "lab2_body": "Sjáðu tengsl, veikleika og mögulegar árásarleiðir í flóknum tölvunetum fyrirtækja.",
         "lab_note": "Opið fyrir prufuverkefnum (Proof of Concept), gagnasamstarfi og lokuðum kynningum eftir samkomulagi.",
         "volunteer_title": "Sjálfboðastarf & samfélagsverkefni",
         "volunteer_body": "Utan viðskiptaverkefna hef ég kortlagt gervihnattamyndir af Haítí í mannúðarverkefninu Missing Maps, aðstoðað eldri borgara við tækni og tekið þátt í að setja saman vatnshreinsibúnað hjá Meta fyrir afskekkt þorp í Afríku til að auka öryggi kvenna sem annars þurftu að sækja vatn í myrkri. Ég er alltaf opinn fyrir því að aðstoða félagasamtök og samfélagsverkefni við gagnasýn, kortlagningu og skýra framsetningu. Endilega hafðu samband ef þú heldur að ég geti hjálpað.",
@@ -125,5 +125,19 @@
         "body": "Hlekkurinn gæti verið úreltur eða síðan hefur verið færð.",
         "home": "Fara á forsíðu",
         "projects": "Skoða verkefni"
+    },
+    "lab_teasers": {
+        "alsja_4d": {
+            "card_tagline": "Ísland í tíma og rúmi.",
+            "teaser_body": "Sjáðu landslag Íslands, innviði og atburði í þróun í einni þrívíðri heildarmynd. Fylgstu með hvernig aðstæður breytast með tímanum. Fyrir almannavarnir, hafnir, veitur og sveitarfélög.",
+            "button": "Óska eftir einkakynningu",
+            "email_subject": "Einkakynning á Alsjá 4D"
+        },
+        "manifold_one": {
+            "card_tagline": "Sjónræn netöryggisgreining með sveigðum (hýperbólískum) netkortum, líkindavegnum árásarleiðum, fráviksgreiningu með vélnámi og staðfræðilegri gagnagreiningu (Topological Data Analysis, TDA).",
+            "teaser_body": "Manifold One er sjónrænn netöryggisvettvangur frá FYI Lab sem sýnir flókin tölvunet eins og árásaraðili ferðast um þau, og hvaða eina aðgangsbreyting lokar flestum leiðum að mikilvægum kerfum. Flöt netgröf flækjast saman í hnykil þegar hlutirnir skipta nokkrum hundruðum. Manifold One notar sveigða (hýperbólíska) rúmfræði í mörgum vörpunum, þar á meðal Poincaré-skífu, Klein-skífu og efra hálfplani. Með Möbius-vörpun (mjúkri endurmiðjun á kortinu) geta sérfræðingar smellt á hvaða aðgang eða tölvu sem er til að færa hana í miðju og skoðað net með yfir 100.000 hnútum án skörunar.\n\nKerfið reiknar líkindavegnar árásarleiðir (stystu og líklegustu leiðirnar að lykilkerfum) ásamt nákvæmum flöskuhálsum í Active Directory umhverfum, svo sem í opinbera Game of Active Directory (GOAD) prófunarnetinu, og í skýjaumhverfum. Ofan á netkortið keyrir það fráviksgreiningu með vélnámi sem sameinar Isolation Forest (IsoForest) til að skora frávik, Pairwise Controlled Manifold Approximation (PaCMAP) til að varpa gögnum í læsilegt form án þess að glata uppbyggingu, og Hierarchical Density-Based Spatial Clustering of Applications with Noise (HDBSCAN) til að flokka þúsundir viðvarana í skýr mynstur.\n\nVið stundum einnig rannsóknir á staðfræðilegri gagnagreiningu (Topological Data Analysis, TDA) og gagnsærri áhættuskoringu. Með þrálátri samlíkingu (persistent homology) og Betti-tölum (talningu á tengdum hópum og viðvarandi lykkjum) prófum við hvernig lögun netsins getur bent á hliðarhreyfingar og hringlaga hjáleiðir fram hjá einangruðum vörnum. Sérhver mynd er hönnuð bæði fyrir netöryggisteymi og stjórnir, og öll gögn haldast innan veggja fyrirtækisins.",
+            "button": "Óska eftir einkakynningu",
+            "email_subject": "Einkakynning á Manifold One"
+        }
     }
 }
