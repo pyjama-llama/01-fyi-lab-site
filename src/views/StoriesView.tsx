@@ -58,63 +58,78 @@ const StoriesView: React.FC = () => {
           <div className="stories-list">
             {visible.map((story) => {
               const url = story.kind === 'standalone' && story.href ? story.href : `/stories/${story.slug}`;
+              const thumbEl = story.thumbnail ? (
+                story.kind === 'standalone' ? (
+                  <a className="story-thumb" href={url} aria-label={story.title}>
+                    <img src={story.thumbnail} alt={story.thumbnailAlt || story.title} loading="lazy" />
+                  </a>
+                ) : (
+                  <Link className="story-thumb" to={url} aria-label={story.title}>
+                    <img src={story.thumbnail} alt={story.thumbnailAlt || story.title} loading="lazy" />
+                  </Link>
+                )
+              ) : null;
+
               return (
-                <article key={story.slug} className="story-row">
-                  <div className="story-meta">
-                    <span>{story.date}</span>
-                    <span className="stories-sep" aria-hidden="true">//</span>
-                    <span className="story-format">{story.formatLabel}</span>
-                    <span className="stories-sep" aria-hidden="true">//</span>
-                    <span>{story.readingTime}</span>
-                  </div>
+                <article key={story.slug} className={story.thumbnail ? 'story-row has-thumb' : 'story-row'}>
+                  <div className="story-row-copy">
+                    <div className="story-meta">
+                      <span>{story.date}</span>
+                      <span className="stories-sep" aria-hidden="true">//</span>
+                      <span className="story-format">{story.formatLabel}</span>
+                      <span className="stories-sep" aria-hidden="true">//</span>
+                      <span>{story.readingTime}</span>
+                    </div>
 
-                  <h2 className="story-title">
-                    {story.kind === 'standalone' ? (
-                      <a href={url}>{story.title}</a>
-                    ) : (
-                      <Link to={url}>{story.title}</Link>
-                    )}
-                  </h2>
+                    <h2 className="story-title">
+                      {story.kind === 'standalone' ? (
+                        <a href={url}>{story.title}</a>
+                      ) : (
+                        <Link to={url}>{story.title}</Link>
+                      )}
+                    </h2>
 
-                  <p className="story-subtitle">{story.subtitle}</p>
+                    <p className="story-subtitle">{story.subtitle}</p>
 
-                  <p className="story-topics">
-                    {story.topics.map((topic, i) => (
-                      <React.Fragment key={topic}>
-                        {i > 0 && <span className="stories-sep" aria-hidden="true">//</span>}
-                        <span>{topic}</span>
-                      </React.Fragment>
-                    ))}
-                  </p>
+                    <p className="story-topics">
+                      {story.topics.map((topic, i) => (
+                        <React.Fragment key={topic}>
+                          {i > 0 && <span className="stories-sep" aria-hidden="true">//</span>}
+                          <span>{topic}</span>
+                        </React.Fragment>
+                      ))}
+                    </p>
 
-                  <div className="story-links">
-                    {story.kind === 'standalone' ? (
-                      <a className="story-read" href={url}>
-                        {isIcelandic ? 'Lesa sögu ->' : 'Read story ->'}
-                      </a>
-                    ) : (
-                      <Link className="story-read" to={url}>
-                        {isIcelandic ? 'Lesa grein ->' : 'Read note ->'}
-                      </Link>
-                    )}
-
-                    {story.pdfLight && (
-                      <>
-                        <span className="stories-sep" aria-hidden="true">//</span>
-                        <a href={story.pdfLight} target="_blank" rel="noopener noreferrer">
-                          Light PDF
+                    <div className="story-links">
+                      {story.kind === 'standalone' ? (
+                        <a className="story-read" href={url}>
+                          {isIcelandic ? 'Lesa sögu ->' : 'Read story ->'}
                         </a>
-                      </>
-                    )}
-                    {story.pdfDark && (
-                      <>
-                        <span className="stories-sep" aria-hidden="true">//</span>
-                        <a href={story.pdfDark} target="_blank" rel="noopener noreferrer">
-                          Dark PDF
-                        </a>
-                      </>
-                    )}
+                      ) : (
+                        <Link className="story-read" to={url}>
+                          {isIcelandic ? 'Lesa grein ->' : 'Read note ->'}
+                        </Link>
+                      )}
+
+                      {story.pdfLight && (
+                        <>
+                          <span className="stories-sep" aria-hidden="true">//</span>
+                          <a href={story.pdfLight} target="_blank" rel="noopener noreferrer">
+                            Light PDF
+                          </a>
+                        </>
+                      )}
+                      {story.pdfDark && (
+                        <>
+                          <span className="stories-sep" aria-hidden="true">//</span>
+                          <a href={story.pdfDark} target="_blank" rel="noopener noreferrer">
+                            Dark PDF
+                          </a>
+                        </>
+                      )}
+                    </div>
                   </div>
+                  {thumbEl}
                 </article>
               );
             })}

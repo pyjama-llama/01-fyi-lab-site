@@ -23,6 +23,8 @@ export interface StoryItem {
   /** 'standalone' serves a full bespoke HTML story from public/stories/<slug>/; 'tufte' renders via StoryNoteView */
   kind: 'standalone' | 'tufte';
   href?: string;
+  thumbnail?: string;
+  thumbnailAlt?: string;
   pdfLight?: string;
   pdfDark?: string;
   blocks?: TufteBlock[];
@@ -51,6 +53,8 @@ export const stories: StoryItem[] = [
     ],
     kind: 'standalone',
     href: '/stories/the-second-way-home/',
+    thumbnail: '/stories/the-second-way-home/og-preview.png',
+    thumbnailAlt: '7,046-loop persistence density contours from The second way home',
     pdfLight: '/stories/the-second-way-home/second_way_home_light.pdf',
     pdfDark: '/stories/the-second-way-home/second_way_home_dark.pdf',
   },
