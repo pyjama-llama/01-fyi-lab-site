@@ -21,7 +21,16 @@ const HomeView: React.FC = () => {
                     >
                         <p className="kicker">{t('hero.kicker', 'One-person data viz studio')}</p>
                         <h1 className="hero-title">{t('hero.title', 'FYI Lab')}</h1>
-                        <p className="hero-subtitle" dangerouslySetInnerHTML={{ __html: t('hero.subtitle', 'The problem is you\'re right. You\'re just not convincing. Let me help you translate your complex research into a clear, compelling narrative that drives action.').replace('Reykjavík, Iceland.', '<strong>Reykjavík, Iceland</strong>.') }} />
+                        <p className="hero-subtitle">
+                            {t('hero.subtitle', "The problem is you're right. You're just not convincing. Let me help you translate your complex research into a clear, compelling narrative that drives action.")
+                                .split('Reykjavík, Iceland.')
+                                .map((part, idx, arr) => (
+                                    <React.Fragment key={idx}>
+                                        {part}
+                                        {idx < arr.length - 1 && <><strong>Reykjavík, Iceland</strong>.</>}
+                                    </React.Fragment>
+                                ))}
+                        </p>
 
                         <div className="hero-cta">
                             <Link className="button button-primary" to="/projects">{t('hero.cta_projects')}</Link>
@@ -67,11 +76,13 @@ const HomeView: React.FC = () => {
                             >
                                 <ProjectCard
                                     title={project.title}
-                                    description={project.tagline}
-                                    type={project.type}
+                                    description={project.teaser ? t(`lab_teasers.${project.id.replace(/-/g, '_')}.card_tagline`) : project.tagline}
+                                    type={project.teaser ? t('about.lab_kicker') : project.type}
                                     tags={project.tags}
                                     imageSrc={project.imageSrc}
                                     fallbackImageSrc={project.fallbackImageSrc}
+                                    darkImageSrc={project.darkImageSrc}
+                                    imageFit={project.imageFit}
                                     link={`/projects/${project.id}`}
                                 />
                             </motion.div>

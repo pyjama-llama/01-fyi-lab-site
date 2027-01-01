@@ -17,7 +17,10 @@ const Footer: React.FC = () => {
                 </div>
                 <div className="footer-links">
                     <a className="text-link" href="mailto:victor.blaer@fyi-lab.is">victor.blaer@fyi-lab.is</a>
+                    <a className="text-link" href="https://www.linkedin.com/in/victorblaer/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a className="text-link" href="https://www.youtube.com/@Fyi-Lab" target="_blank" rel="noopener noreferrer">YouTube</a>
                     <Link className="text-link" to="/projects">{t('nav.projects')}</Link>
+                    <Link className="text-link" to="/stories">{t('nav.stories')}</Link>
                     <Link className="text-link" to="/about">{t('nav.about')}</Link>
                     <Link
                         to="/zen"

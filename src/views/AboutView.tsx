@@ -38,8 +38,8 @@ const AboutView: React.FC = () => {
     ];
 
     const labProjects = [
-        { name: t('about.lab1_name'), stage: t('about.lab1_stage'), body: t('about.lab1_body'), link: '/projects/alsja-4d', img: '/images/projects/alsja-4d/card_light.jpg', imgDark: '/images/projects/alsja-4d/card_dark.jpg' },
-        { name: t('about.lab2_name'), stage: t('about.lab2_stage'), body: t('about.lab2_body'), link: '/projects/manifold-one', img: '/images/projects/manifold-one/disk_light.jpg', imgDark: '/images/projects/manifold-one/disk_dark.jpg' },
+        { name: t('about.lab2_name'), stage: t('about.lab2_stage'), body: t('about.lab2_body'), link: '/projects/manifold-one', img: '/images/projects/manifold-one/logo_light.svg', imgDark: '/images/projects/manifold-one/logo_dark.svg', contain: true },
+        { name: t('about.lab1_name'), stage: t('about.lab1_stage'), body: t('about.lab1_body'), link: '/projects/alsja-4d', img: '/images/projects/alsja-4d/grindavik_cesium.jpg', imgDark: undefined, contain: false },
     ];
 
     return (
@@ -184,7 +184,15 @@ const AboutView: React.FC = () => {
                                         src={proj.img}
                                         darkSrc={proj.imgDark}
                                         alt={proj.name}
-                                        style={{ width: '100%', height: '200px', objectFit: 'cover', borderRadius: 'var(--radius-sm)', marginBottom: '14px' }}
+                                        style={{
+                                            width: '100%',
+                                            height: '200px',
+                                            objectFit: proj.contain ? 'contain' : 'cover',
+                                            padding: proj.contain ? '12px' : undefined,
+                                            background: proj.contain ? 'var(--surface-2)' : undefined,
+                                            borderRadius: 'var(--radius-sm)',
+                                            marginBottom: '14px'
+                                        }}
                                     />
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', marginBottom: '8px' }}>
                                         <h3 style={{ fontSize: '18px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>
